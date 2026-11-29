@@ -65,37 +65,14 @@ Find It is optional (it is only used for adding buildings and for tags). Early v
 	<Dependency Id="74604" />
 	<ChangeLog>
 0.3.36
-- Raising Max Height from All starts at the Min Height instead of lowering both to 5 m.
-
-0.3.35
-- Corners wider than 100° get two buildings, one on each street, instead of a single corner building.
-
-0.3.34
-- Corners close to 90° get a corner building again; the two central buildings are kept only for wider corners or when they cover more of the street.
-
-0.3.33
-- Max Height shows All when there is no limit, like Min Height, and goes from All through 5-200 m up to 200+ m.
-
-0.3.32
-- Open corners at both ends of a short street get a narrow building of the same model on each street, joined without a gap.
-
-0.3.31
-- Open corners are now planned first: their pair is chosen before filling the streets, so far more corners get one.
-
-0.3.30
-- Corners next to a short street are paired on every reshuffle, not only on some.
-
-0.3.29
-- Corners where a straight street meets a curve are now paired too.
-
-0.3.28
-- Overlap is now a single checkbox: buildings overlap up to 2 m at each joint, only as much as needed.
-- Open corners can use the left and right versions of a corner building turned sideways, with the long facade on each street and the short one at the corner.
-
-0.3.27
-- Open corners from 95° to 150° are built with the same building on both streets.
+- Open corners get a building on each street more often: the same building on both streets when it fits.
+- Corners wider than 100° get a building on each street, even if one street cell is lost.
+- Corners where a straight street meets a curve, and corners next to a short street, are paired too.
+- Corners close to a right angle keep a corner building.
+- Max Height goes All, 5-200 m, 200+ m; raising it from All starts at the Min Height.
+- Overlap is a single checkbox.
 	</ChangeLog>
 	<ExternalLink Type="github" Url="https://github.com/caay2000/CSII-collections-builder" />
-	<!--Public, Private or Unlisted. Private while testing.-->
-	<AccessLevel Value="Private" />
+	<!--Public, Private or Unlisted.-->
+	<AccessLevel Value="Public" />
 </Publish>
