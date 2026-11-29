@@ -67,8 +67,8 @@ Find It is optional (it is only used for adding buildings and for tags). Early v
 0.3.36
 - Open corners get a building on each street more often: the same building on both streets when it fits.
 - Corners wider than 100° get a building on each street, even if one street cell is lost.
-- Corners where a straight street meets a curve, and corners next to a short street, are paired too.
-- Corners close to a right angle keep a corner building.
+- Open corners can use the left and right versions of a corner building turned sideways.
+- Corners where a straight street meets a curve are paired too, and corners next to a short street on every reshuffle.
 - Max Height goes All, 5-200 m, 200+ m; raising it from All starts at the Min Height.
 - Overlap is a single checkbox.
 	</ChangeLog>
