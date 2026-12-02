@@ -44,6 +44,7 @@ namespace BuildingCollections.Systems
         int saveCountdown = -1;
         int redoPreviewCountdown = -1;
         const int RedoPreviewFrames = 15;
+        bool previewEmptiedByFilters;
         bool wantTool;
         readonly AnarchyKeeper anarchy = new AnarchyKeeper();
         const int AnarchyCheckFrames = 10;
@@ -269,6 +270,11 @@ namespace BuildingCollections.Systems
                     {
                         status.Update($"Updating Find It tags... {TagQueue.Count} left");
                     }
+                }
+
+                if (!builder.AreaSelected || toolSystem.activeTool != builder)
+                {
+                    previewEmptiedByFilters = false;
                 }
 
                 if (redoPreviewCountdown >= 0 && --redoPreviewCountdown < 0)
@@ -590,7 +596,7 @@ namespace BuildingCollections.Systems
             builder.SetMode(s.Mode);
             saveCountdown = 60;
             PushBuilder();
-            if (builder.Previewing && PreviewInputs() != before)
+            if ((builder.Previewing || previewEmptiedByFilters) && PreviewInputs() != before)
             {
                 redoPreviewCountdown = RedoPreviewFrames;
             }
@@ -605,10 +611,11 @@ namespace BuildingCollections.Systems
 
         void RedoPreview()
         {
-            if (toolSystem.activeTool == builder && builder.AreaSelected && builder.Previewing)
+            if (toolSystem.activeTool == builder && builder.AreaSelected && (builder.Previewing || previewEmptiedByFilters))
             {
                 Mod.Log.Info("[preview] builder settings changed: preview generated again.");
                 Safe(GeneratePreview);
+                previewEmptiedByFilters = !builder.Previewing;
             }
         }
 

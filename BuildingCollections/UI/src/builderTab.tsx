@@ -42,12 +42,12 @@ export const BuilderTab = () => {
     }, []);
 
     const mixBuildings = useMixBuildings();
-    const passes = (x: BuildingDto) =>
+    const passes = (x: BuildingDto) => x.w > 0 &&
         matches(b.widthOp, b.widthValue, x.w) && matches(b.depthOp, b.depthValue, x.d) && matches(b.levelOp, b.levelValue, x.level) && matchesHeight(b.minHeight, b.maxHeight, x.h);
     const mix = b.mix && b.mix !== selected && collections.some((c) => c.name === b.mix) ? b.mix : "";
     const candidates = buildings.filter(passes);
-    const firstIds = new Set(candidates.map((x) => x.id));
-    const mixCandidates = mix ? mixBuildings.filter((x) => passes(x) && !firstIds.has(x.id)) : [];
+    const firstIds = new Set(candidates.map((x) => x.id.toLowerCase()));
+    const mixCandidates = mix ? mixBuildings.filter((x) => passes(x) && !firstIds.has(x.id.toLowerCase())) : [];
     const missingMods = [
         !plan.ptgAvailable && "Plop the Growables (without it the game condemns the buildings placed here)",
         !plan.anarchyInstalled && "Anarchy (needed for overlap)",
@@ -58,9 +58,10 @@ export const BuilderTab = () => {
         : candidates.length + mixCandidates.length === 0 ? "No building in the collection passes the filters."
         : null;
     const unusedCollection = !mix || collectionProblem ? "" : candidates.length === 0 ? selected : mixCandidates.length === 0 ? mix : "";
-    const mixProblem = unusedCollection
-        ? `No building of "${unusedCollection}" passes the filters: the preview uses only "${unusedCollection === mix ? selected : mix}".`
-        : null;
+    const unusedEmpty = unusedCollection === selected ? buildings.length === 0 : mixBuildings.length === 0;
+    const mixProblem = !unusedCollection ? null
+        : unusedEmpty ? `"${unusedCollection}" is empty: the preview uses only "${unusedCollection === mix ? selected : mix}".`
+        : `No building of "${unusedCollection}" passes the filters: the preview uses only "${unusedCollection === mix ? selected : mix}".`;
     const previewWhy = canGenerate ? undefined : !selected ? "Choose a collection." : collectionProblem ?? "Select an area in the world.";
     const line = collectionProblem ?? message;
     const selectFirst = (n: string) => {
