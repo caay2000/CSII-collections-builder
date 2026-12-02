@@ -65,7 +65,7 @@ Find It is optional (it is only used for adding buildings and for tags). Early v
 	<Dependency Id="74604" />
 	<ChangeLog>
 0.3.38
-- Works with game version 1.7.
+- Requires game version 1.7 or later.
 - Builder: a warning when one of the mixed collections has no building that passes the filters.
 - Builder: changing a filter or setting redoes the preview on its own.
 - Collections: with a search or filter on, the remove button removes only the filtered buildings, after asking, and says how many it removed. Height filters count too.
