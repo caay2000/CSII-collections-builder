@@ -383,7 +383,7 @@ namespace BuildingCollections.Systems
                 handle = CreateDefinitions(
                     p.Prefab, Entity.Null, Entity.Null, Entity.Null, Entity.Null, Entity.Null, city.defaultTheme, points,
                     default(NativeReference<AttachmentData>), false, city.leftHandTraffic, false, false,
-                    0f, 0f, 0f, 0f, 0f, RandomSeed.Next(), Snap.None, (Game.Tools.AgeMask)p.Age, false, default(PlacementOverrides), handle);
+                    0f, 0f, 0f, 0f, 0f, RandomSeed.Next(), Snap.None, (Game.Tools.AgeMask)p.Age, true, 0f, false, default(PlacementOverrides), handle);
                 points.Dispose(handle);
             }
 

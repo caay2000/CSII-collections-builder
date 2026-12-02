@@ -4,6 +4,11 @@ Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, las funcio
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
+## 0.3.38
+- Compatible con el juego 1.7: `ObjectToolBaseSystem.CreateDefinitions` tiene los parámetros nuevos `randomizeAge`,
+  `age` y `decorationMode`. Se pasa `randomizeAge = true` para que los árboles sigan con edad aleatoria dentro de las
+  edades elegidas. Una DLL compilada contra la 1.6 fallaría al generar la vista previa (MissingMethodException).
+
 ## 0.3.37
 - Builder: aviso cuando una de las dos colecciones de la mezcla no tiene ningún edificio que pase los filtros; la
   vista previa usa solo la otra (también queda en el log). Los candidatos de la segunda colección descartan los
