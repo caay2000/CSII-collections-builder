@@ -59,12 +59,12 @@ Find It is optional (it is only used for adding buildings and for tags). Early v
 	<Screenshot Value="Properties/Screenshots/simulator.jpg" />
 	<Tag Value="Code Mod" />
 	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/mod-collections-builder.1949529/" />
-	<ModVersion Value="0.3.38" />
+	<ModVersion Value="0.4.0" />
 	<GameVersion Value="1.*" />
 	<Dependency Id="75826" />
 	<Dependency Id="74604" />
 	<ChangeLog>
-0.3.38
+0.4.0
 - Requires game version 1.7 or later.
 - Builder: a warning when one of the mixed collections has no building that passes the filters.
 - Builder: changing a filter or setting redoes the preview on its own.
