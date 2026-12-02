@@ -59,18 +59,15 @@ Find It is optional (it is only used for adding buildings and for tags). Early v
 	<Screenshot Value="Properties/Screenshots/simulator.jpg" />
 	<Tag Value="Code Mod" />
 	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/mod-collections-builder.1949529/" />
-	<ModVersion Value="0.3.36" />
+	<ModVersion Value="0.3.37" />
 	<GameVersion Value="1.*" />
 	<Dependency Id="75826" />
 	<Dependency Id="74604" />
 	<ChangeLog>
-0.3.36
-- Open corners get a building on each street more often: the same building on both streets when it fits.
-- Corners wider than 100° get a building on each street, even if one street cell is lost.
-- Open corners can use the left and right versions of a corner building turned sideways.
-- Corners where a straight street meets a curve are paired too, and corners next to a short street on every reshuffle.
-- Max Height goes All, 5-200 m, 200+ m; raising it from All starts at the Min Height.
-- Overlap is a single checkbox.
+0.3.37
+- Builder: a warning when one of the mixed collections has no building that passes the filters.
+- Builder: changing a filter or setting redoes the preview on its own.
+- Collections: with a search or filter on, the remove button removes only the filtered buildings, after asking, and says how many it removed. Height filters count too.
 	</ChangeLog>
 	<ExternalLink Type="github" Url="https://github.com/caay2000/CSII-collections-builder" />
 	<!--Public, Private or Unlisted.-->

@@ -4,6 +4,16 @@ Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, las funcio
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
+## 0.3.37
+- Builder: aviso cuando una de las dos colecciones de la mezcla no tiene ningún edificio que pase los filtros; la
+  vista previa usa solo la otra (también queda en el log). Los candidatos de la segunda colección descartan los
+  que ya están en la primera, igual que en C#.
+- Builder: al cambiar un filtro o un ajuste con una vista previa en pantalla, la vista previa se rehace sola tras
+  15 frames sin cambios (cambiar de modo Block/Polygon no cuenta, porque ya borra la selección).
+- Colecciones: con búsqueda o filtros, el botón «Remove N filtered» pide confirmación, quita solo los edificios
+  filtrados y muestra cuántos ha quitado. Los filtros de altura ya cuentan como filtro: antes, con solo Min/Max
+  Height, el botón decía «Remove all» y vaciaba la colección entera.
+
 ## 0.3.36
 - Altura máxima: al subirla desde «All» empieza en la altura mínima (antes saltaba a 5 m y arrastraba también la
   mínima a 5 m). `HeightFilter` recibe la otra cota como `floor`.
