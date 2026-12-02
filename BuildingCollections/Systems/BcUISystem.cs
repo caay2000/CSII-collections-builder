@@ -42,6 +42,8 @@ namespace BuildingCollections.Systems
         int anarchyTick;
         int seedCounter;
         int saveCountdown = -1;
+        int redoPreviewCountdown = -1;
+        const int RedoPreviewFrames = 15;
         bool wantTool;
         readonly AnarchyKeeper anarchy = new AnarchyKeeper();
         const int AnarchyCheckFrames = 10;
@@ -267,6 +269,11 @@ namespace BuildingCollections.Systems
                     {
                         status.Update($"Updating Find It tags... {TagQueue.Count} left");
                     }
+                }
+
+                if (redoPreviewCountdown >= 0 && --redoPreviewCountdown < 0)
+                {
+                    RedoPreview();
                 }
 
                 if (saveCountdown >= 0 && --saveCountdown < 0)
@@ -556,6 +563,7 @@ namespace BuildingCollections.Systems
                 return;
             }
 
+            var before = PreviewInputs();
             var f = JsonConvert.DeserializeObject<BuilderDto>(json) ?? new BuilderDto();
             s.Mode = f.mode == "polygon" ? "polygon" : "block";
             s.WidthOp = ToOp(f.widthOp); s.WidthValue = Clamp(f.widthValue, 0, 5);
@@ -582,6 +590,26 @@ namespace BuildingCollections.Systems
             builder.SetMode(s.Mode);
             saveCountdown = 60;
             PushBuilder();
+            if (builder.Previewing && PreviewInputs() != before)
+            {
+                redoPreviewCountdown = RedoPreviewFrames;
+            }
+        }
+
+        string PreviewInputs()
+        {
+            var dto = JsonConvert.DeserializeObject<BuilderDto>(builderBinding.value) ?? new BuilderDto();
+            dto.mode = string.Empty;
+            return JsonConvert.SerializeObject(dto);
+        }
+
+        void RedoPreview()
+        {
+            if (toolSystem.activeTool == builder && builder.AreaSelected && builder.Previewing)
+            {
+                Mod.Log.Info("[preview] builder settings changed: preview generated again.");
+                Safe(GeneratePreview);
+            }
         }
 
         void GeneratePreview()
@@ -613,6 +641,11 @@ namespace BuildingCollections.Systems
                 candidates = candidates.Select(e => Tagged(e, 0, share))
                     .Concat(second.Select(e => Tagged(e, 1, 1 - share))).ToList();
                 Mod.Log.Info($"[preview] mix: {c.Name} {s.MixShare}% ({firstNames.Count} buildings) + {mix.Name} {100 - s.MixShare}% ({second.Count}).");
+                var unused = firstNames.Count == 0 ? c.Name : second.Count == 0 ? mix.Name : null;
+                if (unused != null && candidates.Count > 0)
+                {
+                    Mod.Log.Info($"[preview] mix: no building of '{unused}' passes the filters, only the other collection is used.");
+                }
             }
             builder.Origin = mix != null ? $"'{c.Name}' {s.MixShare}% + '{mix.Name}' {100 - s.MixShare}%" : $"'{c.Name}'";
             SessionMarker.Record($"preview from {builder.Origin}");

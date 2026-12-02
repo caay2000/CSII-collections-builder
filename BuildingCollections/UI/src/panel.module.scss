@@ -47,6 +47,7 @@ $soft: rgba(255, 255, 255, 0.07);
 .hint { color: $text2; font-size: 13rem; line-height: 18rem; }
 .ok { color: $levelOn; font-size: 13rem; }
 .warn { color: #fbbf77; font-size: 13rem; }
+.removedNote { color: $levelOn; font-size: 13rem; padding: 4rem 8rem; }
 button:disabled { opacity: 0.4; }
 
 .iconBtn, .iconBtnSmall, .iconBtnDanger { width: 36rem; height: 36rem; padding: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 4rem; background-color: $soft; }

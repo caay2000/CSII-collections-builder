@@ -19,7 +19,7 @@ export function matchesHeight(min: number, max: number, h: number): boolean {
     return h > 0 && h >= min && (noMax || h <= max);
 }
 
-type Editing = "" | "new" | "rename" | "delete" | "removeAll";
+type Editing = "" | "new" | "rename" | "delete" | "removeAll" | "removeShown";
 
 const Card = memo(({ b, label, on }: { b: BuildingDto; label: string; on: boolean }) => (
     <div className={on ? `${styles.card} ${styles.cardOn}` : styles.card} title={b.w > 0 ? `${b.name} · level ${b.level}${b.h > 0 ? ` · ${b.h} m` : ""}. Click to place it.` : b.name}
@@ -58,6 +58,7 @@ export const CollectionsTab = () => {
     const [editing, setEditing] = useState<Editing>("");
     const [q, setQ] = useState("");
     const [f, setF] = useState({ wOp: 0, wV: 0, dOp: 0, dV: 0, lOp: 0, lV: 0, hMin: 0, hMax: 0 });
+    const [removedNote, setRemovedNote] = useState("");
     const cancel = useCallback(() => setEditing(""), []);
 
     const indexed = useMemo(() => buildings.map((b) => {
@@ -85,7 +86,17 @@ export const CollectionsTab = () => {
         return () => cancelAnimationFrame(id);
     }, [listKey, limit, shown.length]);
     const current = collections.find((c) => c.name === selected);
-    const filtered = !!q || f.wV > 0 || f.dV > 0 || f.lV > 0;
+    const filtered = !!q || f.wV > 0 || f.dV > 0 || f.lV > 0 || !matchesHeight(f.hMin, f.hMax, 0);
+    useEffect(() => {
+        setRemovedNote("");
+        setEditing((e) => (e === "removeShown" || e === "removeAll" ? "" : e));
+    }, [listKey]);
+    const removeShown = () => {
+        const n = shown.length;
+        actions.removeBuildings(shownIds);
+        setEditing("");
+        setRemovedNote(`${n} ${n === 1 ? "building" : "buildings"} matching the filters removed from "${current?.name ?? ""}".`);
+    };
 
     const controller = useScrollController();
     const gridRef = useRef<HTMLDivElement>(null);
@@ -192,7 +203,16 @@ export const CollectionsTab = () => {
                         {!current && <div className={styles.empty}>Create or choose a collection.</div>}
                     </div>
                 </Scrollable>
-                {editing === "removeAll" && current ? (
+                {removedNote && <div className={styles.removedNote}>{removedNote}</div>}
+                {editing === "removeShown" && current ? (
+                    <div className={styles.confirm}>
+                        <span>{`Remove the ${shown.length} ${shown.length === 1 ? "building" : "buildings"} matching the filters from "${current.name}"?`}</span>
+                        <div className={styles.confirmBtns}>
+                            <button className={styles.smallBtnDanger} onClick={removeShown}>Remove</button>
+                            <button className={styles.smallBtn} onClick={cancel}>Cancel</button>
+                        </div>
+                    </div>
+                ) : editing === "removeAll" && current ? (
                     <div className={styles.confirm}>
                         <span>{`Remove all ${buildings.length} buildings from "${current.name}"?`}</span>
                         <div className={styles.confirmBtns}>
@@ -217,8 +237,9 @@ export const CollectionsTab = () => {
                             </div>
                         </div>
                         <button className={styles.textDanger} disabled={shown.length === 0}
-                            onClick={() => filtered ? actions.removeBuildings(shown.map(({ b }) => b.id)) : setEditing("removeAll")}>
-                            {filtered ? `Remove ${shown.length} shown` : "Remove all"}
+                            title={filtered ? "Removes from the collection only the buildings that match the current search and filters" : undefined}
+                            onClick={() => { setRemovedNote(""); setEditing(filtered ? "removeShown" : "removeAll"); }}>
+                            {filtered ? `Remove ${shown.length} filtered` : "Remove all"}
                         </button>
                     </div>
                 )}
