@@ -59,16 +59,14 @@ Find It is optional (it is only used for adding buildings and for tags). Early v
 	<Screenshot Value="Properties/Screenshots/simulator.jpg" />
 	<Tag Value="Code Mod" />
 	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/mod-collections-builder.1949529/" />
-	<ModVersion Value="0.4.0" />
+	<ModVersion Value="0.4.1" />
 	<GameVersion Value="1.*" />
 	<Dependency Id="75826" />
 	<Dependency Id="74604" />
 	<ChangeLog>
-0.4.0
+0.4.1
 - Requires game version 1.7 or later.
-- Builder: a warning when one of the mixed collections has no building that passes the filters.
-- Builder: changing a filter or setting redoes the preview on its own.
-- Collections: with a search or filter on, the remove button removes only the filtered buildings, after asking, and says how many it removed. Height filters count too.
+- The panel no longer freezes the game for a few seconds the first time it opens.
 	</ChangeLog>
 	<ExternalLink Type="github" Url="https://github.com/caay2000/CSII-collections-builder" />
 	<!--Public, Private or Unlisted.-->

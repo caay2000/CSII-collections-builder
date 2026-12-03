@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BuildingCollections.Core;
+using Colossal.Serialization.Entities;
 using Colossal.UI.Binding;
+using Game;
 using Game.Prefabs;
 using Game.Tools;
 using Game.UI;
@@ -37,6 +39,8 @@ namespace BuildingCollections.Systems
         bool collectionsDirty = true;
         bool buildingsDirty = true;
         int catalogVersion = -1;
+        System.Diagnostics.Stopwatch openClock;
+        long openCatalogMs;
         int messageSerial;
         int frame;
         int anarchyTick;
@@ -249,8 +253,10 @@ namespace BuildingCollections.Systems
 
                 if (panelOpen.value && (++frame % 120 == 0 || catalogVersion < 0))
                 {
+                    openClock = catalogVersion < 0 ? System.Diagnostics.Stopwatch.StartNew() : null;
                     findItAvailable.Update(FindItBridge.IsAvailable);
                     PrefabCatalog.Refresh(World, DevConfig.Load().SwapCornerSides);
+                    openCatalogMs = openClock?.ElapsedMilliseconds ?? 0;
                     if (PrefabCatalog.Version != catalogVersion)
                     {
                         catalogVersion = PrefabCatalog.Version;
@@ -306,6 +312,12 @@ namespace BuildingCollections.Systems
                 {
                     mixDirty = false;
                     mixBuildings.Update(JsonConvert.SerializeObject(MixBuildings()));
+                }
+
+                if (openClock != null)
+                {
+                    Mod.Log.Info($"[open] panel data ready in {openClock.ElapsedMilliseconds} ms (catalog {openCatalogMs} ms).");
+                    openClock = null;
                 }
             }
             catch (Exception e)
@@ -426,6 +438,15 @@ namespace BuildingCollections.Systems
             if (toolSystem.activeTool == builder && builder.Previewing)
             {
                 Safe(builder.RequestBuild);
+            }
+        }
+
+        protected override void OnGameLoadingComplete(Purpose purpose, GameMode mode)
+        {
+            base.OnGameLoadingComplete(purpose, mode);
+            if (mode == GameMode.Game)
+            {
+                PrefabCatalog.Refresh(World, DevConfig.Load().SwapCornerSides);
             }
         }
 
