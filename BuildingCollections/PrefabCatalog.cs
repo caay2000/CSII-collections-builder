@@ -86,9 +86,9 @@ namespace BuildingCollections
         {
             var em = world.EntityManager;
             var prefabSystem = world.GetOrCreateSystemManaged<PrefabSystem>();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
             byName.Clear();
             int duplicates = 0;
-            var probe = new List<string>();
             using (var entities = query.ToEntityArray(Allocator.Temp))
             {
                 foreach (var e in entities)
@@ -128,12 +128,6 @@ namespace BuildingCollections
                             CornerAngle = AngledCorner.Angle(prefab.name),
                         },
                     };
-
-                    if (byName[prefab.name].Info.IsAngledCorner)
-                    {
-                        probe.Add(ProbeLine(em, e, byName[prefab.name]));
-                        MeshFootprints.TryGet(em, prefabSystem, e, out _);
-                    }
                 }
             }
 
@@ -156,19 +150,7 @@ namespace BuildingCollections
             Mod.Log.Info($"Base-game trees for decoration ({trees.Count}): {string.Join(", ", trees.Select(t => t.Info.PrefabName))}");
 
             Version++;
-            Mod.Log.Info($"Building catalog: {byName.Count} prefabs ({duplicates} duplicate names ignored).");
-            probe.Sort(StringComparer.OrdinalIgnoreCase);
-            Mod.Log.Info($"[angled] {probe.Count} buildings with a corner angle in their name:\n  " + string.Join("\n  ", probe));
-        }
-
-        static string ProbeLine(EntityManager em, Entity e, CatalogEntry entry)
-        {
-            var info = entry.Info;
-            string lot = string.Format(CultureInfo.InvariantCulture, "lot x {0:F2}..{1:F2} z {2:F2}..{3:F2}", -info.LotWidth * 4f, info.LotWidth * 4f, -info.LotDepth * 4f, info.LotDepth * 4f);
-            string mesh = TryMeshBounds(em, e, out var min, out var max)
-                ? string.Format(CultureInfo.InvariantCulture, "mesh x {0:F2}..{1:F2} z {2:F2}..{3:F2}", min.x, max.x, min.y, max.y)
-                : "no mesh";
-            return $"{info.PrefabName}: angle {info.CornerAngle}, lot {info.LotWidth}x{info.LotDepth}, access {entry.AccessType} ({info.Corner}), {lot}, {mesh}";
+            Mod.Log.Info($"Building catalog: {byName.Count} prefabs ({duplicates} duplicate names ignored) in {clock.ElapsedMilliseconds} ms.");
         }
 
         public static bool TryMeshBounds(EntityManager em, Entity prefab, out float2 min, out float2 max)

@@ -4,6 +4,14 @@ Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, las funcio
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
+## 0.4.1
+- Abrir el panel por primera vez en la sesión ya no congela el juego 2–3 s. El catálogo de edificios se monta al
+  terminar de cargar la partida (`OnGameLoadingComplete`), con la pantalla de carga aún visible, y deja de leer por
+  adelantado las mallas de los edificios de esquina en ángulo (unos 50 ms cada uno; 40 edificios eran ~2,2 s). Esa
+  huella solo se usa cuando la manzana ya tiene uno de esos edificios y se calcula en ese momento. Se quita el volcado
+  `[angled]` del log.
+- Log: el catálogo dice cuánto tarda en montarse y la apertura del panel registra `[open]` con sus tiempos.
+
 ## 0.4.0
 - Salto de versión menor por el paso al juego 1.7: esta versión ya no funciona en la 1.6.
 - Compatible con el juego 1.7: `ObjectToolBaseSystem.CreateDefinitions` tiene los parámetros nuevos `randomizeAge`,
