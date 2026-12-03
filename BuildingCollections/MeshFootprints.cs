@@ -21,6 +21,7 @@ namespace BuildingCollections
         static readonly FieldInfo RequestsField = typeof(GeometryAsset).GetField("mRequestCounts", BindingFlags.Instance | BindingFlags.NonPublic);
 
         static readonly Dictionary<string, List<FootprintRect>> cache = new Dictionary<string, List<FootprintRect>>(StringComparer.Ordinal);
+        static readonly HashSet<string> reportedNotNow = new HashSet<string>(StringComparer.Ordinal);
 
         sealed class Skip : Exception
         {
@@ -52,7 +53,10 @@ namespace BuildingCollections
             catch (Skip e)
             {
                 rects = null;
-                Mod.Log.Info($"[footprint] {p.name}: not now ({e.Message}); using the lot and mesh box.");
+                if (reportedNotNow.Add(p.name))
+                {
+                    Mod.Log.Info($"[footprint] {p.name}: not now ({e.Message}); using the lot and mesh box until it can be read.");
+                }
             }
             catch (Exception e)
             {

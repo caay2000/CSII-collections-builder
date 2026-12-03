@@ -322,6 +322,7 @@ namespace BuildingCollections.Systems
             }
             catch (Exception e)
             {
+                openClock = null;
                 Mod.Log.Error(e);
             }
         }
