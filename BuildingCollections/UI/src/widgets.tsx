@@ -41,6 +41,8 @@ export const InlineInput = (p: { initial?: string; placeholder: string; onSubmit
 
 export const OPS = ["=", "≠", ">", "<"];
 
+export const MAX_LOT_SIZE = 6;
+
 export const StepFilter = (p: {
     label: string; op: number; value: number; max?: number; onChange: (op: number, value: number) => void;
 }) => {

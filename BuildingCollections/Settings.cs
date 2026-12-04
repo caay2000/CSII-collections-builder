@@ -152,7 +152,7 @@ namespace BuildingCollections
         [SettingsUISection(Section, Builder)]
         public CompareOp WidthOp { get; set; } = CompareOp.Equal;
 
-        [SettingsUIDropdown(typeof(BuildingCollectionsSettings), nameof(GetFilterValues))]
+        [SettingsUIDropdown(typeof(BuildingCollectionsSettings), nameof(GetLotSizeValues))]
         [SettingsUIHidden]
         [SettingsUISection(Section, Builder)]
         public int WidthValue { get; set; }
@@ -161,7 +161,7 @@ namespace BuildingCollections
         [SettingsUISection(Section, Builder)]
         public CompareOp DepthOp { get; set; } = CompareOp.Equal;
 
-        [SettingsUIDropdown(typeof(BuildingCollectionsSettings), nameof(GetFilterValues))]
+        [SettingsUIDropdown(typeof(BuildingCollectionsSettings), nameof(GetLotSizeValues))]
         [SettingsUIHidden]
         [SettingsUISection(Section, Builder)]
         public int DepthValue { get; set; }
@@ -170,7 +170,7 @@ namespace BuildingCollections
         [SettingsUISection(Section, Builder)]
         public CompareOp LevelOp { get; set; } = CompareOp.Equal;
 
-        [SettingsUIDropdown(typeof(BuildingCollectionsSettings), nameof(GetFilterValues))]
+        [SettingsUIDropdown(typeof(BuildingCollectionsSettings), nameof(GetLevelValues))]
         [SettingsUIHidden]
         [SettingsUISection(Section, Builder)]
         public int LevelValue { get; set; }
@@ -228,8 +228,16 @@ namespace BuildingCollections
         [SettingsUISection(Section, About)]
         public string VersionLabel => string.Empty;
 
-        public DropdownItem<int>[] GetFilterValues() =>
-            Enumerable.Range(0, 6).Select(i => new DropdownItem<int> { value = i, displayName = i == 0 ? "All" : i.ToString() }).ToArray();
+        public const int MaxLotSize = 6;
+
+        public const int MaxLevel = 5;
+
+        public DropdownItem<int>[] GetLotSizeValues() => FilterValues(MaxLotSize);
+
+        public DropdownItem<int>[] GetLevelValues() => FilterValues(MaxLevel);
+
+        static DropdownItem<int>[] FilterValues(int max) =>
+            Enumerable.Range(0, max + 1).Select(i => new DropdownItem<int> { value = i, displayName = i == 0 ? "All" : i.ToString() }).ToArray();
 
         public BuildingFilter ToFilter() => new BuildingFilter
         {

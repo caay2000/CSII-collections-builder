@@ -594,9 +594,9 @@ namespace BuildingCollections.Systems
             var before = PreviewInputs();
             var f = JsonConvert.DeserializeObject<BuilderDto>(json) ?? new BuilderDto();
             s.Mode = f.mode == "polygon" ? "polygon" : "block";
-            s.WidthOp = ToOp(f.widthOp); s.WidthValue = Clamp(f.widthValue, 0, 5);
-            s.DepthOp = ToOp(f.depthOp); s.DepthValue = Clamp(f.depthValue, 0, 5);
-            s.LevelOp = ToOp(f.levelOp); s.LevelValue = Clamp(f.levelValue, 0, 5);
+            s.WidthOp = ToOp(f.widthOp); s.WidthValue = Clamp(f.widthValue, 0, BuildingCollectionsSettings.MaxLotSize);
+            s.DepthOp = ToOp(f.depthOp); s.DepthValue = Clamp(f.depthValue, 0, BuildingCollectionsSettings.MaxLotSize);
+            s.LevelOp = ToOp(f.levelOp); s.LevelValue = Clamp(f.levelValue, 0, BuildingCollectionsSettings.MaxLevel);
             s.MinHeight = Clamp(f.minHeight, 0, BuildingFilter.TopHeight);
             s.MaxHeight = Clamp(f.maxHeight, 0, BuildingFilter.NoMaxHeight);
             if (s.MaxHeight > 0 && s.MinHeight > s.MaxHeight)
