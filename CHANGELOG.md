@@ -4,6 +4,10 @@ Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, las funcio
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
+## 0.4.2
+- Los filtros de ancho y fondo de parcela (pestaña Builder y pestaña de colecciones) llegan a 6, como las parcelas
+  del juego. Antes se quedaban en 5. El nivel del edificio sigue en 1–5.
+
 ## 0.4.1
 - Abrir el panel por primera vez en la sesión ya no congela el juego 2–3 s. El catálogo de edificios se monta al
   terminar de cargar la partida (`OnGameLoadingComplete`), con la pantalla de carga aún visible, y deja de leer por
