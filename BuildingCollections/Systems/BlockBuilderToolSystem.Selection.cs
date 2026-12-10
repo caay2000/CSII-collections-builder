@@ -507,16 +507,18 @@ namespace BuildingCollections.Systems
         bool SelectVirtual(List<Pt> centerFace, List<(Entity edge, bool forward)> path, string description)
         {
             var sides = new List<List<Pt>>();
+            var frontage = new List<bool>();
             foreach (var (edge, forward) in path)
             {
                 var side = SidewalkSide(edge, forward, centerFace);
                 if (side != null && side.Count >= 2)
                 {
                     sides.Add(side);
+                    frontage.Add(!IsHighway(edge));
                 }
             }
 
-            return SelectVirtualSides(sides, null, description);
+            return SelectVirtualSides(sides, frontage, description);
         }
 
         bool SelectVirtualSides(List<List<Pt>> sides, List<bool> frontage, string description)
@@ -589,21 +591,23 @@ namespace BuildingCollections.Systems
                     }
 
                     var sides = new List<List<Pt>>();
+                    var frontage = new List<bool>();
                     foreach (var (edge, forward) in steps)
                     {
                         var side = SidewalkSide(owners[edge], forward, face);
                         if (side != null && side.Count >= 2)
                         {
                             sides.Add(side);
+                            frontage.Add(!IsHighway(owners[edge]));
                         }
                     }
 
                     sideCount += sides.Count;
                     outlines.Add(VirtualLots.Outline(sides));
                     var notes = new List<string>();
-                    strips.AddRange(VirtualLots.Build(sides, obstacles, clip: clip, notes: notes, curveOverlap: stripsOverlap, blockIndex: faces.Count));
+                    strips.AddRange(VirtualLots.Build(sides, obstacles, frontage: frontage, clip: clip, notes: notes, curveOverlap: stripsOverlap, blockIndex: faces.Count));
                     Mod.Log.Info($"[selection] polygon, block {faces.Count}: {sides.Count} sidewalks.\n  " + string.Join("\n  ", notes)
-                        + "\n" + string.Join("\n", DataLog.Sides(sides, null)));
+                        + "\n" + string.Join("\n", DataLog.Sides(sides, frontage)));
                 }
             }
 
@@ -692,6 +696,18 @@ namespace BuildingCollections.Systems
             Mod.Log.Info(log.ToString().TrimEnd());
             Say($"{chosen.Count} street fronts, {freeFrontCells} free roadside cells.");
             return true;
+        }
+
+        bool IsHighway(Entity edge)
+        {
+            if (!EntityManager.HasComponent<PrefabRef>(edge))
+            {
+                return false;
+            }
+
+            var prefab = EntityManager.GetComponentData<PrefabRef>(edge).m_Prefab;
+            return EntityManager.HasComponent<RoadData>(prefab)
+                && (EntityManager.GetComponentData<RoadData>(prefab).m_Flags & Game.Prefabs.RoadFlags.UseHighwayRules) != 0;
         }
 
         List<Pt> SidewalkSide(Entity edge, bool forward, List<Pt> centerFace)

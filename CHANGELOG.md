@@ -4,6 +4,10 @@ Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, las funcio
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
+## 0.4.3
+- Las autopistas ya no cuentan como calle al situar edificios: un lado de la manzana que da a una autopista no recibe
+  edificios (sigue cerrando el contorno). Vale para la selección de manzana y la de polígono.
+
 ## 0.4.2
 - Los filtros de ancho y fondo de parcela (pestaña Builder y pestaña de colecciones) llegan a 6, como las parcelas
   del juego. Antes se quedaban en 5. El nivel del edificio sigue en 1–5.
