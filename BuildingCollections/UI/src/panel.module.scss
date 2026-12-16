@@ -144,7 +144,8 @@ button:disabled { opacity: 0.4; }
 .small { font-size: 13rem; color: $text2; }
 .summaryEmpty { font-size: 14rem; color: $text2; }
 
-.actions { display: flex; flex-direction: row; padding: 0 16rem 16rem; }
+.builderScroll { flex: 1 1 auto; min-height: 0; }
+.actions { display: flex; flex-direction: row; flex: none; padding: 12rem 16rem 16rem; border-top: 1rem solid $line; }
 .btnClear { width: 44rem; height: 44rem; flex: none; margin-right: 8rem; padding: 12rem; border: none; border-radius: 4rem; background-color: $soft; }
 .btnClear img { width: 20rem; height: 20rem; }
 .btn, .btnPrimary { flex: 1; height: 44rem; margin-right: 8rem; display: flex; flex-direction: row; align-items: center; justify-content: center; border: none; border-radius: 4rem; background-color: rgba(255, 255, 255, 0.1); color: #fff; font-size: 15rem; font-weight: bold; }
