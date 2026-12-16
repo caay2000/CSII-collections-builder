@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { Scrollable } from "cs2/ui";
 import styles from "./panel.module.scss";
 import { actions, BuilderDto, BuildingDto, useBuilder, useBuilderMessage, useBuilderMessageError, useBuildings, useCollections, useMixBuildings, usePlan, useSelected } from "./bindings";
 import { matches, matchesHeight } from "./collectionsTab";
@@ -73,6 +74,7 @@ export const BuilderTab = () => {
 
     return (
         <>
+            <Scrollable className={styles.builderScroll} vertical trackVisibility="scrollable">
             <div className={styles.secCol}>
                 <div className={styles.row}>
                     <span className={styles.lbl} style={{ flex: 1 }}>Collection</span>
@@ -231,6 +233,8 @@ export const BuilderTab = () => {
             {line && (collectionProblem ? <div className={styles.builderMsgWarn}>{line}</div>
                 : messageError ? <div key={messageError} className={styles.builderMsgError}>{line}</div>
                 : <div className={styles.builderMsg}>{line}</div>)}
+
+            </Scrollable>
 
             <div className={styles.actions}>
                 <button className={styles.btnClear} title="Clear selection (right-click)" disabled={!plan.areaSelected} onClick={() => actions.clearSelection()}>

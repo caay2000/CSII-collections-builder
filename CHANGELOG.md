@@ -4,6 +4,10 @@ Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, las funcio
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
+## 0.4.4
+- La pestaña Builder tiene scroll cuando el panel no cabe en pantalla (4K, escala de UI grande): los botones Preview y
+  Build, junto con el de limpiar la selección, quedan fijos abajo y siempre se pueden pulsar.
+
 ## 0.4.3
 - Las autopistas ya no cuentan como calle al situar edificios: un lado de la manzana que da a una autopista no recibe
   edificios (sigue cerrando el contorno). Vale para la selección de manzana y la de polígono.
