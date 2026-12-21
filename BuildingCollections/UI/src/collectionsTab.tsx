@@ -149,7 +149,7 @@ export const CollectionsTab = () => {
                     {collections.map((c) => (
                         <div key={c.name} className={c.name === selected ? styles.itemOn : styles.item}
                             onClick={() => { setEditing(""); actions.select(c.name); }}>
-                            <span className={styles.itemName}>{c.name}</span><span className={styles.itemCount}>{c.count}</span>
+                            <span className={styles.itemName} title={c.name}>{c.name}</span><span className={styles.itemCount}>{c.count}</span>
                         </div>
                     ))}
                 </Scrollable>
