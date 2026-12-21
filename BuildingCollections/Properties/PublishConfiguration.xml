@@ -59,13 +59,14 @@ Find It is optional (it is only used for adding buildings and for tags). Early v
 	<Screenshot Value="Properties/Screenshots/simulator.jpg" />
 	<Tag Value="Code Mod" />
 	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/mod-collections-builder.1949529/" />
-	<ModVersion Value="0.4.4" />
+	<ModVersion Value="0.4.5" />
 	<GameVersion Value="1.*" />
 	<Dependency Id="75826" />
 	<Dependency Id="74604" />
 	<ChangeLog>
-0.4.4
-- The Builder tab scrolls when the panel does not fit the screen (4K, large UI scale), so the Preview and Build buttons are always visible.
+0.4.5
+- The collection list in the Builder tab scrolls again, so every collection can be picked (it showed only the first six since 0.4.4).
+- Long collection names are cut with an ellipsis on one line, with the full name as a tooltip, instead of wrapping over the next row.
 	</ChangeLog>
 	<ExternalLink Type="github" Url="https://github.com/caay2000/CSII-collections-builder" />
 	<!--Public, Private or Unlisted.-->

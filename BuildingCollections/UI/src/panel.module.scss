@@ -18,7 +18,7 @@ $soft: rgba(255, 255, 255, 0.07);
 
 .panel, .panelWide {
     position: fixed; left: 20rem; top: 90rem;
-    max-height: calc(100vh - 120rem);
+    max-height: calc(100vh - 250rem);
     display: flex; flex-direction: column;
     pointer-events: auto;
     background-color: $panel; border: 1rem solid $panelLine; border-radius: 6rem;
@@ -26,7 +26,7 @@ $soft: rgba(255, 255, 255, 0.07);
     color: $text; font-size: 14rem;
 }
 .panel { width: 432rem; }
-.panelWide { width: 704rem; height: 812rem; }
+.panelWide { width: 745rem; height: 812rem; }
 
 .header { position: relative; cursor: move; display: flex; justify-content: center; align-items: center; height: 52rem; flex: none; border-bottom: 1rem solid $panelLine; }
 .title { font-size: 20rem; font-weight: 800; letter-spacing: 1.5rem; text-transform: uppercase; color: $title; }
@@ -77,15 +77,15 @@ button:disabled { opacity: 0.4; }
 .check img { width: 20rem; height: 20rem; }
 
 .split { flex: 1; min-height: 0; display: flex; flex-direction: row; }
-.side { width: 206rem; flex: none; display: flex; flex-direction: column; padding: 12rem 10rem; border-right: 1rem solid $line; }
+.side { width: 247rem; flex: none; display: flex; flex-direction: column; padding: 12rem 10rem; border-right: 1rem solid $line; }
 .side > * { margin-bottom: 8rem; }
 .sideHead { display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 4rem; }
 .list { flex: 1; min-height: 0; }
-.item, .itemOn { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 36rem; padding: 0 10rem; margin-bottom: 2rem; border-radius: 3rem; color: #dbe5f2; }
+.item, .itemOn { flex: none; display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 36rem; padding: 0 10rem; margin-bottom: 2rem; border-radius: 3rem; color: #dbe5f2; }
 .item:hover { background-color: rgba(255, 255, 255, 0.08); }
 .itemOn { background-color: rgba(61, 143, 224, 0.35); color: #fff; }
-.itemName { font-size: 14rem; font-weight: 600; }
-.itemCount { font-size: 13rem; color: $text2; }
+.itemName { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14rem; font-weight: 600; }
+.itemCount { flex: none; margin-left: 8rem; font-size: 13rem; color: $text2; }
 .toolbar { display: flex; flex-direction: row; justify-content: space-between; padding-top: 8rem; border-top: 1rem solid $line; }
 
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 12rem 14rem; }
@@ -154,12 +154,12 @@ button:disabled { opacity: 0.4; }
 .btn:hover { background-color: rgba(255, 255, 255, 0.16); }
 .btnPrimary { @include gradient; }
 
-.dd { position: relative; width: 220rem; }
-.ddToggle { width: 220rem; height: 36rem; display: flex; flex-direction: row; align-items: center; padding: 0 10rem; border: none; border-radius: 3rem; background-color: rgba(0, 0, 0, 0.45); color: #fff; font-size: 14rem; font-weight: 600; }
-.ddLabel { flex: 1; text-align: left; overflow: hidden; white-space: nowrap; }
+.dd { position: relative; width: 264rem; }
+.ddToggle { width: 264rem; height: 36rem; display: flex; flex-direction: row; align-items: center; padding: 0 10rem; border: none; border-radius: 3rem; background-color: rgba(0, 0, 0, 0.45); color: #fff; font-size: 14rem; font-weight: 600; }
+.ddLabel { flex: 1; min-width: 0; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ddCount { margin: 0 8rem; font-size: 13rem; color: $text2; }
 .ddToggle img { width: 14rem; height: 14rem; }
-.ddList { position: absolute; left: 0; top: 38rem; width: 220rem; max-height: 240rem; overflow-y: auto; z-index: 10; padding: 2rem; border: 1rem solid $panelLine; border-radius: 3rem; background-color: rgba(14, 20, 32, 0.98); }
+.ddList { display: flex; flex-direction: column; position: absolute; left: 0; top: 38rem; width: 264rem; max-height: 240rem; z-index: 10; padding: 2rem; border: 1rem solid $panelLine; border-radius: 3rem; background-color: rgba(14, 20, 32, 0.98); }
 .chip, .chipOn { width: 30rem; height: 30rem; margin-left: 4rem; padding: 4rem; flex: none; display: flex; align-items: center; justify-content: center; border: none; border-radius: 3rem; background-color: $dark; color: #fff; font-size: 14rem; font-weight: 800; }
 .chip:hover { background-color: rgba(255, 255, 255, 0.18); }
 .chipOn { @include gradient; }

@@ -4,6 +4,12 @@ Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, las funcio
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
+## 0.4.5
+- El desplegable de colecciones de la pestaña Builder vuelve a tener scroll: desde 0.4.4 la rueda la capturaba el scroll
+  del panel y solo se podían elegir las primeras seis colecciones. Ahora la lista tiene su propio scroll.
+- Los nombres de colección largos se cortan con «…» en una sola línea (lista de colecciones y desplegables del Builder),
+  con el nombre completo como tooltip, en vez de partirse en varias líneas y solaparse.
+
 ## 0.4.4
 - La pestaña Builder tiene scroll cuando el panel no cabe en pantalla (4K, escala de UI grande): los botones Preview y
   Build, junto con el de limpiar la selección, quedan fijos abajo y siempre se pueden pulsar.

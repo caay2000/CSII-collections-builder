@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Scrollable } from "cs2/ui";
 import styles from "./panel.module.scss";
 import { CollectionDto } from "./bindings";
 
@@ -121,7 +122,7 @@ export const CollectionPicker = (p: { items: CollectionDto[]; selected: string; 
                 <img src={icon(open ? "chevron-up" : "dropdown")} />
             </button>
             {open && (
-                <div className={styles.ddList}>
+                <Scrollable className={styles.ddList} vertical trackVisibility="scrollable">
                     {p.noneLabel && (
                         <div className={!cur ? styles.itemOn : styles.item} onClick={() => { p.onSelect(""); setOpen(false); }}>
                             <span className={styles.itemName}>{p.noneLabel}</span>
@@ -131,10 +132,10 @@ export const CollectionPicker = (p: { items: CollectionDto[]; selected: string; 
                     {p.items.map((c) => (
                         <div key={c.name} className={c.name === p.selected ? styles.itemOn : styles.item}
                             onClick={() => { p.onSelect(c.name); setOpen(false); }}>
-                            <span className={styles.itemName}>{c.name}</span><span className={styles.itemCount}>{`${c.count}`}</span>
+                            <span className={styles.itemName} title={c.name}>{c.name}</span><span className={styles.itemCount}>{`${c.count}`}</span>
                         </div>
                     ))}
-                </div>
+                </Scrollable>
             )}
         </div>
     );
