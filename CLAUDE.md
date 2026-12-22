@@ -5,8 +5,8 @@ Implementation rules (licences, ECS, Find It, MapExt, in Spanish) are in `docs/i
 
 ## Code
 
-- Code, UI strings, logs, tests, simulator output and tools are in English. `docs/` and `CHANGELOG.md` are in
-  Spanish.
+- Code, UI strings, logs, tests, simulator output, tools and new `CHANGELOG.md` entries are in English. `docs/`
+  and older changelog entries are in Spanish.
 - No comments in C# or TypeScript. Use clear names and small focused classes (SOLID), and remove the comments
   in code you refactor.
 - `BuildingCollections/Core/` has no game dependencies and is covered by `BuildingCollections.Tests`.
@@ -25,7 +25,7 @@ Every change to the mod bumps PATCH. Bump MINOR only when the owner asks for it.
 - `<Version>` in `BuildingCollections/BuildingCollections.csproj`
 - `ModVersion` and `<ChangeLog>` in `BuildingCollections/Properties/PublishConfiguration.xml`.
   `<ChangeLog>` holds only the version being published, one short line per player-visible change.
-- A new entry at the top of `CHANGELOG.md` (in Spanish)
+- A new entry at the top of `CHANGELOG.md` (in English)
 
 ## Git
 
