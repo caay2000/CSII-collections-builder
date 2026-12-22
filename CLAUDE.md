@@ -38,3 +38,24 @@ Every change to the mod bumps PATCH. Bump MINOR only when the owner asks for it.
 - With the game running (`Cities2.exe`), do not deploy the DLL and do not delete or move anything under its
   `LocalLow` folder (`ModsData`, `.cache`, `Mods`).
 - When reading game logs, look for errors and exceptions from the mod and report them.
+
+## What has been done and why
+
+Public on Paradox Mods (ModId 166507) since 2026-11-11. History in `CHANGELOG.md`.
+
+- Building collections (from Find It or the game menu) and a block builder: to fill city blocks with a chosen set
+  of assets without placing them one by one.
+- Placement logic lives in `Core/`, so it can be tried in tests and in `BuildingCollections.Simulator` without
+  restarting the game. `regress` keeps a corner fix from making another case worse.
+- Find It is used through reflection only: it is optional and has no licence.
+- Automatic angled corner buildings (45/63/117/135°) were removed in 0.3.16: they came out crooked and the preview
+  went from 20 to 420 ms. Do not bring them back unless asked.
+- Open corners (95–150°): a pair of buildings is reserved before the fill (0.3.31).
+- Design rule: 90–100° takes one corner building; above 100°, two, even if a cell is lost.
+- No sidewalk gaps between buildings; leftover space goes at the end, at the corner.
+- There are real users: keep `collections.json` and settings backward compatible.
+
+## Pending
+
+- Fences and gardens: issue #19, after the placement backlog.
+- Evaluate Unsquare for corners (GPL: integrate through reflection, do not copy code).
