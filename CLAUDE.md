@@ -5,7 +5,8 @@ Implementation rules (licences, ECS, Find It, MapExt, in Spanish) are in `docs/i
 
 ## Code
 
-- Everything in the repo is in English: UI strings, logs, tests, simulator output and tools.
+- Code, UI strings, logs, tests, simulator output and tools are in English. `docs/` and `CHANGELOG.md` are in
+  Spanish.
 - No comments in C# or TypeScript. Use clear names and small focused classes (SOLID), and remove the comments
   in code you refactor.
 - `BuildingCollections/Core/` has no game dependencies and is covered by `BuildingCollections.Tests`.

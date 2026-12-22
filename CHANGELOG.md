@@ -1,6 +1,6 @@
 # Changelog
 
-Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, las funciones nuevas suben `MINOR` y los arreglos `PATCH`.
+Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, todo cambio sube `PATCH`; `MINOR` solo cuando lo pide el autor.
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
