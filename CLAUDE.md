@@ -50,12 +50,12 @@ Public on Paradox Mods (ModId 166507) since 2026-11-11. History in `CHANGELOG.md
 - Find It is used through reflection only: it is optional and has no licence.
 - Automatic angled corner buildings (45/63/117/135°) were removed in 0.3.16: they came out crooked and the preview
   went from 20 to 420 ms. Do not bring them back unless asked.
-- Open corners (95–150°): a pair of buildings is reserved before the fill (0.3.31).
-- Design rule: 90–100° takes one corner building; above 100°, two, even if a cell is lost.
+- Open corners (above 100°, up to 150°): a pair of buildings is reserved before the fill (0.3.31). Up to 100° the
+  corner keeps one corner building unless a pair covers clearly more (0.3.34).
 - No sidewalk gaps between buildings; leftover space goes at the end, at the corner.
 - There are real users: keep `collections.json` and settings backward compatible.
 
 ## Pending
 
-- Fences and gardens: issue #19, after the placement backlog.
+- Fences and gardens: idea written up in issue #19 (closed on 2026-12-05, not started).
 - Evaluate Unsquare for corners (GPL: integrate through reflection, do not copy code).
