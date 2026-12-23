@@ -1,189 +1,189 @@
-# Reglas de implementación — mods de Cities: Skylines 2
+# Implementation rules — Cities: Skylines 2 mods
 
-**Fecha:** 2026-11-03
-**Fuente:** 61 repos de CS2 (clonados con `--depth 1`) de JadHajjar (Find It, RoadBuilder...), algernon-A,
-yenyang, krzychu124, AlphaGaming7780, bruceyboy24804, **lucarager** (Platter, Network Tools y 10 más) y
-**Noel-leoN** (MapExt2). Los conteos de las secciones 3 a 6 se calcularon sobre los 47 primeros repos. Los números son "repos que usan el patrón / 47" salvo que se diga otra cosa,
-contados con `grep`. Una regla que aparece en pocos repos se marca como **opinión**, no como norma.
+**Date:** 2026-11-03
+**Source:** 61 CS2 repos (cloned with `--depth 1`) by JadHajjar (Find It, RoadBuilder...), algernon-A,
+yenyang, krzychu124, AlphaGaming7780, bruceyboy24804, **lucarager** (Platter, Network Tools and 10 more) and
+**Noel-leoN** (MapExt2). The counts in sections 3 to 6 were computed over the first 47 repos. The numbers are "repos that use the pattern / 47" unless stated otherwise,
+counted with `grep`. A rule that appears in few repos is marked as **opinion**, not as a norm.
 
-> Aviso: no he podido comprobar quién usa IA y quién no. Estas reglas salen de lo que el código hace.
+> Notice: I could not verify who uses AI and who does not. These rules come from what the code does.
 
-## 1. Licencias: qué se puede reutilizar
+## 1. Licences: what can be reused
 
-| Licencia | Repos | Qué podemos hacer |
+| Licence | Repos | What we can do |
 |---|---|---|
-| MIT | yenyang (11 de 12), JadHajjar (RoadBuilder, ZoneColorChanger, HardMode...) | Reutilizar con aviso de copyright |
-| Apache 2.0 | algernon-A (los 7 de CS2 clonados) | Reutilizar con aviso y fichero NOTICE |
-| MIT | blinkone: Shelve It (se puede copiar con revisión crítica y atribución) | Reutilizar con aviso de copyright |
-| MIT | lucarager: Network Tools, LucaModsCommon, RealismTweaks, AssetMenuTweaks, Stats, SubElementManager, RoadWearToggle, BetterButtons, BetterDevMenu | Reutilizar con aviso de copyright |
-| **Sin licencia** | Find It, PrefabUpdateMod, **Platter**, Clearance, DebugUtils, **MapExt2**, bruceyboy24804 (todos), krzychu124 (todos), AlphaGaming7780 (todos), TopoToggle | **Solo leer para entender.** No copiar código |
+| MIT | yenyang (11 of 12), JadHajjar (RoadBuilder, ZoneColorChanger, HardMode...) | Reuse with copyright notice |
+| Apache 2.0 | algernon-A (all 7 CS2 repos cloned) | Reuse with notice and NOTICE file |
+| MIT | blinkone: Shelve It (can be copied with critical review and attribution) | Reuse with copyright notice |
+| MIT | lucarager: Network Tools, LucaModsCommon, RealismTweaks, AssetMenuTweaks, Stats, SubElementManager, RoadWearToggle, BetterButtons, BetterDevMenu | Reuse with copyright notice |
+| **No licence** | Find It, PrefabUpdateMod, **Platter**, Clearance, DebugUtils, **MapExt2**, bruceyboy24804 (all), krzychu124 (all), AlphaGaming7780 (all), TopoToggle | **Read only to understand.** Do not copy code |
 
-- **R1.1** Leemos todo, pero copiamos código solo de repos MIT o Apache, con atribución en el fichero.
-- **R1.2** De los repos sin licencia solo se toman ideas y formatos de datos, y el código se escribe de cero.
+- **R1.1** We read everything, but we copy code only from MIT or Apache repos, with attribution in the file.
+- **R1.2** From repos without a licence we take only ideas and data formats, and the code is written from scratch.
 
-## 2. Proyecto y compilación
+## 2. Project and build
 
-- **R2.1** Target `net472` (19 repos) o `net48` (7), `LangVersion` 9. Nuestro csproj (net48, LangVersion 9)
-  está dentro de la norma.
-- **R2.2** La norma de la comunidad es importar `Mod.props` y `Mod.targets` con la variable de usuario
-  `CSII_TOOLPATH` (33 repos). Solo funciona en Windows. Nuestro csproj para WSL es una desviación
-  consciente: sirve para desarrollar, y el empaquetado y la publicación se hacen en Windows con la
-  toolchain oficial.
-- **R2.3** Código y recursos en un solo proyecto con carpetas: `Systems/`, `Domain/`, `Utilities/`,
-  `Locale/`, `UI/` (patrón de Find It). Los repos de algernon-A añaden `Config/References.csproj`.
+- **R2.1** Target `net472` (19 repos) or `net48` (7), `LangVersion` 9. Our csproj (net48, LangVersion 9)
+  is within the norm.
+- **R2.2** The community norm is to import `Mod.props` and `Mod.targets` using the user variable
+  `CSII_TOOLPATH` (33 repos). It only works on Windows. Our csproj for WSL is a conscious deviation:
+  it is for development, and packaging and publishing are done on Windows with the official
+  toolchain.
+- **R2.3** Code and resources in a single project with folders: `Systems/`, `Domain/`, `Utilities/`,
+  `Locale/`, `UI/` (Find It pattern). The algernon-A repos add `Config/References.csproj`.
 
-## 3. Punto de entrada (`IMod`)
+## 3. Entry point (`IMod`)
 
-- **R3.1** Una clase `Mod : IMod` con `OnLoad(UpdateSystem)` y `OnDispose()` (44/47).
-- **R3.2** Un `ILog` estático creado con `LogManager.GetLogger(...)` (45/47). Todo se registra en
-  `Logs/<NombreMod>.log`, que ya funciona en nuestro mod.
-- **R3.3** Ajustes con una clase que hereda de `ModSetting` (41/47), con `SetDefaults()` (39/47), registrada
-  en la pantalla de opciones del juego.
-- **R3.4** Textos con `AddLocaleSource` o `IDictionarySource` (29/47). Nada de textos fijos en la UI.
-- **R3.5** El mod no debe romper el juego: errores capturados y registrados en `OnLoad`, y degradación
-  suave si una integración falla. Para otros mods se usa reflexión (`GetMethod`, `Assembly`) y nunca una
-  referencia dura (19 repos, entre ellos Find It, RoadBuilder y Traffic).
+- **R3.1** A `Mod : IMod` class with `OnLoad(UpdateSystem)` and `OnDispose()` (44/47).
+- **R3.2** A static `ILog` created with `LogManager.GetLogger(...)` (45/47). Everything is logged to
+  `Logs/<ModName>.log`, which already works in our mod.
+- **R3.3** Settings with a class that inherits from `ModSetting` (41/47), with `SetDefaults()` (39/47), registered
+  in the game's options screen.
+- **R3.4** Texts with `AddLocaleSource` or `IDictionarySource` (29/47). No hardcoded texts in the UI.
+- **R3.5** The mod must not break the game: errors caught and logged in `OnLoad`, and graceful
+  degradation if an integration fails. For other mods, reflection is used (`GetMethod`, `Assembly`) and never a
+  hard reference (19 repos, among them Find It, RoadBuilder and Traffic).
 
-## 4. Sistemas ECS
+## 4. ECS systems
 
-- **R4.1** Sistemas que heredan de `GameSystemBase` (40/47), registrados con
-  `updateSystem.UpdateAt<T>(SystemUpdatePhase.X)` o `UpdateAfter` / `UpdateBefore` (38/47).
-- **R4.2** Lógica pesada en jobs (`IJobChunk` / `IJobEntity`, 12/47), con `[BurstCompile]` (17/47). Los
-  cambios de entidades se difieren con `EntityCommandBuffer` (12/47) y una barrera
+- **R4.1** Systems that inherit from `GameSystemBase` (40/47), registered with
+  `updateSystem.UpdateAt<T>(SystemUpdatePhase.X)` or `UpdateAfter` / `UpdateBefore` (38/47).
+- **R4.2** Heavy logic in jobs (`IJobChunk` / `IJobEntity`, 12/47), with `[BurstCompile]` (17/47). Entity
+  changes are deferred with `EntityCommandBuffer` (12/47) and a barrier
   (`ToolOutputBarrier` / `ModificationBarrier`, 14/47).
-- **R4.3** Los prefabs se resuelven con `PrefabSystem` (34/47), no con búsquedas manuales.
-- **R4.4** Harmony (22/47) solo cuando no hay otra forma. LineTool lo usa solo para colgar su botón de la
-  barra de herramientas. **Opinión:** preferir ECS y APIs del juego y usar Harmony lo mínimo.
+- **R4.3** Prefabs are resolved with `PrefabSystem` (34/47), not with manual lookups.
+- **R4.4** Harmony (22/47) only when there is no other way. LineTool uses it only to hook its button onto the
+  toolbar. **Opinion:** prefer ECS and game APIs and use Harmony as little as possible.
 
-## 5. Herramientas con selección y vista previa
+## 5. Tools with selection and preview
 
-Patrón de `LineTool-CS2` (Apache) y `Traffic`, que usaremos como referencia principal:
+Pattern from `LineTool-CS2` (Apache) and `Traffic`, which we will use as the main reference:
 
-- **R5.1** Una herramienta que hereda de `ToolBaseSystem` (17/47), o de `ObjectToolBaseSystem` si coloca
-  objetos. Se sobreescriben `toolID`, `InitializeRaycast()`, `GetPrefab()` y `TrySetPrefab()`.
-- **R5.2** El raycast se configura con `m_ToolRaycastSystem` (16/47) y su `typeMask`.
-- **R5.3** La entrada va con `applyAction` y `cancelAction` del juego, y las acciones propias son
-  `InputAction`. Clic aplica, clic derecho cancela.
-- **R5.4** Colocar objetos reales = generar `CreationDefinition` + `ObjectDefinition` en un job
-  (`CreateDefinitions`), en modo temporal para la **vista previa**, y aplicar de verdad al pulsar Build.
-  LineTool incluye `m_RandomizationEnabled` y `m_FixedRandomSeed`, que es justo el patrón que necesitamos
-  para "mismos candidatos, distinto resultado".
-- **R5.5** Los overlays de selección (celdas, polígono) se dibujan con `OverlayRenderSystem` (13/47).
-- **R5.6** Antes de añadir una herramienta propia hay que mirar cómo LineTool y Traffic la hacen
-  aparecer en la barra de herramientas. Es una **pregunta abierta** (ver `feature_261103`).
+- **R5.1** A tool that inherits from `ToolBaseSystem` (17/47), or from `ObjectToolBaseSystem` if it places
+  objects. `toolID`, `InitializeRaycast()`, `GetPrefab()` and `TrySetPrefab()` are overridden.
+- **R5.2** The raycast is configured with `m_ToolRaycastSystem` (16/47) and its `typeMask`.
+- **R5.3** Input goes through the game's `applyAction` and `cancelAction`, and custom actions are
+  `InputAction`. Click applies, right click cancels.
+- **R5.4** Placing real objects = generating `CreationDefinition` + `ObjectDefinition` in a job
+  (`CreateDefinitions`), in temporary mode for the **preview**, and applying for real when Build is pressed.
+  LineTool includes `m_RandomizationEnabled` and `m_FixedRandomSeed`, which is exactly the pattern we need
+  for "same candidates, different result".
+- **R5.5** Selection overlays (cells, polygon) are drawn with `OverlayRenderSystem` (13/47).
+- **R5.6** Before adding a tool of our own we must look at how LineTool and Traffic make it
+  appear in the toolbar. It is an **open question** (see `feature_261103`).
 
 ## 6. UI
 
-- **R6.1** La UI se comunica con C# por bindings: `ValueBinding<T>` / `GetterValueBinding` (25/47) y
-  `TriggerBinding` (24/47), dentro de un `UISystemBase` (25/47) o `ExtendedUISystemBase` (13/47).
-- **R6.2** Solo 9 repos llevan su propia UI en TypeScript/React (`package.json`), entre ellos LineTool y
-  Traffic. Los demás usan la UI nativa del juego o ajustes. **Opinión:** para un panel flotante con
-  listas, filtros y botones, TypeScript/React es lo razonable, pero añade Node y webpack a la cadena.
-- **R6.3** Cada vista tiene un `*UISystem` con la lógica y un panel de solo presentación. Find It divide
-  su sistema en ficheros parciales (`.Setup`, `.Bindings`, `.Methods`, `.Tags`).
+- **R6.1** The UI talks to C# through bindings: `ValueBinding<T>` / `GetterValueBinding` (25/47) and
+  `TriggerBinding` (24/47), inside a `UISystemBase` (25/47) or `ExtendedUISystemBase` (13/47).
+- **R6.2** Only 9 repos ship their own UI in TypeScript/React (`package.json`), among them LineTool and
+  Traffic. The others use the game's native UI or settings. **Opinion:** for a floating panel with
+  lists, filters and buttons, TypeScript/React is the reasonable choice, but it adds Node and webpack to the toolchain.
+- **R6.3** Each view has a `*UISystem` with the logic and a presentation-only panel. Find It splits
+  its system into partial files (`.Setup`, `.Bindings`, `.Methods`, `.Tags`).
 
-## 7. Integración con Find It (la regla que más nos afecta)
+## 7. Integration with Find It (the rule that affects us most)
 
-Find It es de código abierto pero **sin licencia** (R1.2), y trae una integración oficial. Hechos:
+Find It is open source but **has no licence** (R1.2), and it ships an official integration. Facts:
 
-- **R7.1** Tiene tres APIs documentadas, sin dependencia dura. Se activan exponiendo métodos públicos
-  estáticos en nuestra clase `IMod` o en nuestra herramienta, y Find It los encuentra por reflexión.
-- **R7.2** **Multi-selección:** si nuestra herramienta (`ToolBaseSystem`) expone `SelectPrefab`,
-  `DeselectPrefab` y `GetSelectedPrefabs`, Find It permite Ctrl+clic y Shift+clic y resalta la selección.
-  Es la vía **documentada** para llevar edificios elegidos en Find It a nuestra herramienta.
-- **R7.3** **Picker:** `SetFindItPrefabSelector(Func<Type,string,Task<PrefabBase>>)` abre el selector de
-  Find It y devuelve un prefab. No sirve para "añadir todo".
-- **R7.4** **Lista filtrada y etiquetas:** Find It tiene `FindItUtil.GetFilteredPrefabs()` y
-  `FindItUtil.AddTag(int id, string tag)` como métodos públicos estáticos, pero **no son una API
-  documentada**. Se pueden llamar por reflexión, con `try/catch` y plan B. Pueden cambiar sin avisar.
-- **R7.5** **No escribir `CustomPrefabData.json` desde fuera.** Find It lo mantiene en memoria y lo
-  reescribe entero al guardar (`SaveCustomPrefabData`), así que nuestros cambios se perderían o se
-  corromperían. Las etiquetas se escriben por `AddTag` / `RemoveTag` de Find It, o no se escriben.
-- **R7.6** Las etiquetas se normalizan: se quitan espacios y `#`, y los espacios pasan a guiones
-  (`NormalizeTag`). Una etiqueta ya existente se reutiliza (comparación sin distinguir mayúsculas), lo que
-  permite **adoptar etiquetas existentes** sin esfuerzo extra.
-- **R7.7** Find It ya filtra por ancho y profundidad de parcela, nivel, tipo de esquina (`BuilderCornerOption`)
-  y zona. Los datos de tamaño, nivel y esquina de un edificio salen de sus clases `Options` y de
-  `PrefabIndex`, así que no hay que inventarlos.
+- **R7.1** It has three documented APIs, with no hard dependency. They are enabled by exposing public static
+  methods on our `IMod` class or on our tool, and Find It finds them by reflection.
+- **R7.2** **Multi-selection:** if our tool (`ToolBaseSystem`) exposes `SelectPrefab`,
+  `DeselectPrefab` and `GetSelectedPrefabs`, Find It allows Ctrl+click and Shift+click and highlights the selection.
+  It is the **documented** way to bring buildings chosen in Find It into our tool.
+- **R7.3** **Picker:** `SetFindItPrefabSelector(Func<Type,string,Task<PrefabBase>>)` opens the Find It
+  selector and returns a prefab. It is not suitable for "add all".
+- **R7.4** **Filtered list and tags:** Find It has `FindItUtil.GetFilteredPrefabs()` and
+  `FindItUtil.AddTag(int id, string tag)` as public static methods, but they are **not a documented
+  API**. They can be called by reflection, with `try/catch` and a plan B. They can change without notice.
+- **R7.5** **Do not write `CustomPrefabData.json` from outside.** Find It keeps it in memory and
+  rewrites it entirely when saving (`SaveCustomPrefabData`), so our changes would be lost or
+  corrupted. Tags are written through Find It's `AddTag` / `RemoveTag`, or not written at all.
+- **R7.6** Tags are normalized: spaces and `#` are removed, and spaces become hyphens
+  (`NormalizeTag`). An already existing tag is reused (case-insensitive comparison), which
+  allows **adopting existing tags** with no extra effort.
+- **R7.7** Find It already filters by lot width and depth, level, corner type (`BuilderCornerOption`)
+  and zone. A building's size, level and corner data come from its `Options` classes and from
+  `PrefabIndex`, so there is no need to invent them.
 
-## 8. Pruebas y calidad
+## 8. Testing and quality
 
-- **R8.1** Casi ningún mod tiene pruebas (2 proyectos de AlphaGaming7780), con una excepción clara:
-  **Platter** tiene `Platter.Tests` (pruebas unitarias de geometría y utilidades de parcelas) y pruebas de
-  integración dentro del juego (`VerifyPlatterLoadTest`, `VerifyParcelBehaviorTest`, un `TestRunner` y saves de
-  depuración). Es el modelo a imitar.
-- **R8.2** Nosotros separamos la lógica pura (filtros con `=`, `!=`, `>`, `<`, densidad, reparto de
-  esquinas, semilla) en un proyecto de tests sin dependencias del juego. Lo que toca ECS se verifica en el
-  juego, con el log como evidencia.
-- **R8.3** Cada funcionalidad se valida en el juego antes de darla por buena, y el resultado se anota.
+- **R8.1** Almost no mod has tests (2 projects by AlphaGaming7780), with one clear exception:
+  **Platter** has `Platter.Tests` (unit tests for geometry and parcel utilities) and in-game
+  integration tests (`VerifyPlatterLoadTest`, `VerifyParcelBehaviorTest`, a `TestRunner` and debug
+  saves). It is the model to imitate.
+- **R8.2** We separate the pure logic (filters with `=`, `!=`, `>`, `<`, density, corner
+  distribution, seed) into a test project with no game dependencies. Whatever touches ECS is verified in the
+  game, with the log as evidence.
+- **R8.3** Each feature is validated in the game before being accepted, and the result is recorded.
 
-## 9. Datos del usuario
+## 9. User data
 
-- **R9.1** Datos propios en `ModsData/<NombreMod>/` (como ya hacemos). Formato JSON con versión de
-  esquema, para poder migrar.
-- **R9.2** Escritura atómica: se escribe un fichero temporal y se renombra (Find It lo hace así).
-- **R9.3** Nunca se tocan datos de otros mods salvo por su API (R7.5).
+- **R9.1** Own data in `ModsData/<ModName>/` (as we already do). JSON format with a schema
+  version, so it can be migrated.
+- **R9.2** Atomic writes: a temporary file is written and renamed (Find It does it this way).
+- **R9.3** Data from other mods is never touched except through their API (R7.5).
 
-## 10. Compatibilidad con actualizaciones del juego
+## 10. Compatibility with game updates
 
-- **R10.1** Sin API estable, cada parche del juego puede romper lo que usa tipos internos. Cualquier uso de
-  `Game.*` interno se concentra en pocos ficheros, para limitar el daño.
-- **R10.2** Toda integración por reflexión comprueba que el método existe, y si no, desactiva la función y
-  registra un aviso.
+- **R10.1** Without a stable API, every game patch can break whatever uses internal types. Any use of
+  internal `Game.*` is concentrated in a few files, to limit the damage.
+- **R10.2** Every integration by reflection checks that the method exists, and if not, disables the feature and
+  logs a warning.
 
-## 11. Aportaciones de Platter y Network Tools (lucarager)
+## 11. Contributions from Platter and Network Tools (lucarager)
 
-Platter es el mod más cercano al nuestro: trabaja con bloques y celdas de zona de verdad. Es **sin licencia**,
-así que solo se lee. Network Tools y LucaModsCommon son MIT.
+Platter is the mod closest to ours: it works with real zone blocks and cells. It has **no licence**,
+so it is read only. Network Tools and LucaModsCommon are MIT.
 
-- **R11.1** Platter **crea sus propios `Block`** para sus parcelas (`P_GenerateZonesSystem`), con su
-  componente `ParcelSubBlock`, y los marca para que el juego los trate como zonas normales. Es decir, el
-  juego hace crecer edificios en ellos. Para nosotros significa que, al recoger bloques, hay que decidir si
-  se incluyen o se ignoran los de Platter (pregunta abierta en el spec).
-- **R11.2** Lee los bloques existentes con `Game.Zones.SearchSystem` (`AddSearchTreeReader`) en lugar de
-  recorrer todas las entidades. Es la forma correcta de buscar bloques por área.
-- **R11.3** Estructura de un mod grande: `Components/`, `Systems/` por tema (`Roads/`, `Tool/`, `Parcels/`,
-  `Blocks/`, `UI/`), `Prefabs/`, `Patches/`, `Utils/`, `Constants/`, `L10n/`, `Settings/`. Los sistemas
-  heredan de una base propia (`PlatterGameSystemBase`) y los jobs grandes se parten en ficheros parciales
+- **R11.1** Platter **creates its own `Block`s** for its parcels (`P_GenerateZonesSystem`), with its
+  `ParcelSubBlock` component, and marks them so the game treats them as normal zones. That is, the
+  game grows buildings on them. For us it means that, when collecting blocks, we must decide whether
+  Platter's are included or ignored (open question in the spec).
+- **R11.2** It reads existing blocks with `Game.Zones.SearchSystem` (`AddSearchTreeReader`) instead of
+  iterating over all entities. It is the correct way to search for blocks by area.
+- **R11.3** Structure of a large mod: `Components/`, `Systems/` by topic (`Roads/`, `Tool/`, `Parcels/`,
+  `Blocks/`, `UI/`), `Prefabs/`, `Patches/`, `Utils/`, `Constants/`, `L10n/`, `Settings/`. Systems
+  inherit from its own base (`PlatterGameSystemBase`) and large jobs are split into partial files
   (`P_RoadConnectionSystem.*Job.cs`).
-- **R11.4** Logging que funciona dentro de jobs Burst (`BurstLogger`) y logger con prefijo por sistema
+- **R11.4** Logging that works inside Burst jobs (`BurstLogger`) and a logger with a per-system prefix
   (`PrefixedLogger`).
-- **R11.5** Acceso a campos privados del juego con clases *accessor* en `Patches/Accessors/`, no con
-  reflexión dispersa. Los parches Harmony (`ToolSystemPatch`, `MarkerPatches`) están aislados en `Patches/`.
-- **R11.6** Interfaz de React/TypeScript con la parte C# del sistema de UI (`P_UISystem`), igual que
-  Network Tools. Ambos están descritos por su autor como "C# (Unity ECS, Burst) con UI React/TypeScript".
-- **R11.7** Tiene en común con otros autores (agradece a yenyang y krzychu124 en sus créditos): son una
-  comunidad pequeña que comparte patrones, así que los nombres y estructuras se repiten entre proyectos.
+- **R11.5** Access to the game's private fields with *accessor* classes in `Patches/Accessors/`, not with
+  scattered reflection. The Harmony patches (`ToolSystemPatch`, `MarkerPatches`) are isolated in `Patches/`.
+- **R11.6** React/TypeScript interface with the C# part of the UI system (`P_UISystem`), just like
+  Network Tools. Both are described by their author as "C# (Unity ECS, Burst) with React/TypeScript UI".
+- **R11.7** It has things in common with other authors (it thanks yenyang and krzychu124 in its credits): they are a
+  small community that shares patterns, so names and structures repeat across projects.
 
-## 12. Compatibilidad con MapExt2 (Noel-leoN) y otros mods grandes
+## 12. Compatibility with MapExt2 (Noel-leoN) and other large mods
 
-MapExt2 amplía el mapa hasta 57 km y reescribe sistemas del juego. Es **sin licencia** (solo lectura).
+MapExt2 extends the map up to 57 km and rewrites game systems. It has **no licence** (read only).
 
-- **R12.1** MapExt aplica Harmony sobre `BaseCellMapSystem` (196 parches), `TerrainSystem` (15),
+- **R12.1** MapExt applies Harmony to `BaseCellMapSystem` (196 patches), `TerrainSystem` (15),
   `WaterSystem` (6), `TerrainPanelSystem`, `AirwaySystem`, `MenuUISystem`, `SnowSystem`,
-  `ServiceCoverageSystem` y los sistemas de agua. Sustituye además sistemas de economía y de demanda
-  (`ReBurstSystem`). **No toca zonas, edificios ni herramientas de objetos.**
-  **Regla:** no aplicamos Harmony sobre ninguna de esas clases.
-- **R12.2** No se asume el tamaño del mapa. Nada de constantes como 14336 m: los límites y las alturas del
-  terreno se piden siempre al juego (`TerrainSystem`), porque con MapExt cambian.
-- **R12.3** Con MapExt, los extremos del mapa pierden precisión en coma flotante. No hace falta tratarlo en
-  v1, pero no debemos fallar si un bloque está lejos del centro.
-- **R12.4** MapExt tiene un detector de conflictos en tiempo de carga (`ModConflictDetector`) y avisa en
-  pantalla. Nuestro mod no debe entrar en su lista: evitamos tocar `EconomyParameterData`, la demanda, las
-  rentas y `BuildingPropertyData`.
-- **R12.5** Prueba de compatibilidad obligatoria antes de dar una versión por buena: arrancar el juego con
-  MapExt activo en modo 57 km, cargar un save, usar la herramienta en un bloque lejos del centro y mirar el
-  log de ambos mods.
+  `ServiceCoverageSystem` and the water systems. It also replaces economy and demand systems
+  (`ReBurstSystem`). **It does not touch zones, buildings or object tools.**
+  **Rule:** we do not apply Harmony to any of those classes.
+- **R12.2** The map size is not assumed. No constants like 14336 m: terrain limits and heights are
+  always requested from the game (`TerrainSystem`), because they change with MapExt.
+- **R12.3** With MapExt, the map extremes lose floating-point precision. It does not need handling
+  in v1, but we must not fail if a block is far from the center.
+- **R12.4** MapExt has a load-time conflict detector (`ModConflictDetector`) and warns on
+  screen. Our mod must not end up on its list: we avoid touching `EconomyParameterData`, demand, rents
+  and `BuildingPropertyData`.
+- **R12.5** Mandatory compatibility test before accepting a version: start the game with
+  MapExt active in 57 km mode, load a save, use the tool on a block far from the center and check the
+  log of both mods.
 
-## 13. Integración con Find It: lecciones de Shelve It y decisión final
+## 13. Integration with Find It: lessons from Shelve It and final decision
 
-- **R13.1** Find It guarda **un único** gancho de búsqueda (`Filters.GetCustomSearchFunction = ...`): si dos mods
-  exponen `GetFindItSearchMethod`, el último que se registra pisa al otro. **Decisión:** no usamos ese gancho.
-  Las colecciones se exponen como etiquetas `#nombre` de Find It (`AddTag` / `RemoveTag` por reflexión), que
-  Find It gestiona por su cuenta y no chocan con nadie.
-- **R13.2** Antes de llamar por reflexión a un método de otro mod, **se valida su forma** (nombre, número y tipo
-  de parámetros, tipo de retorno) y se avisa una vez en el log si no coincide. Shelve It lo hace con
-  `SearchUtil.SearchCheck`, y es un patrón correcto. Si no coincide, la función se desactiva.
-- **R13.3** Los datos de los edificios (tamaño, nivel, esquina) se leen del juego, no de Find It.
-- **R13.4** No hay dependencia, importación ni relación con Shelve It. Si se copia código suyo (MIT), se revisa
-  línea a línea, se pone atribución en el fichero y se evita todo lo de red y comunidad.
+- **R13.1** Find It stores **a single** search hook (`Filters.GetCustomSearchFunction = ...`): if two mods
+  expose `GetFindItSearchMethod`, the last one to register overwrites the other. **Decision:** we do not use that hook.
+  Collections are exposed as Find It `#name` tags (`AddTag` / `RemoveTag` by reflection), which
+  Find It manages on its own and do not clash with anyone.
+- **R13.2** Before calling another mod's method by reflection, **its shape is validated** (name, number and type
+  of parameters, return type) and a warning is logged once if it does not match. Shelve It does it with
+  `SearchUtil.SearchCheck`, and it is a correct pattern. If it does not match, the feature is disabled.
+- **R13.3** Building data (size, level, corner) is read from the game, not from Find It.
+- **R13.4** There is no dependency, import or relationship with Shelve It. If its code (MIT) is copied, it is reviewed
+  line by line, attribution is added in the file, and everything network- and community-related is avoided.
