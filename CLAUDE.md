@@ -1,12 +1,12 @@
 # Working rules
 
 Layout, build commands and the placement regression are described in `README.md`.
-Implementation rules (licences, ECS, Find It, MapExt, in Spanish) are in `docs/implementation_rules.md`.
+Implementation rules (licences, ECS, Find It, MapExt) are in `docs/implementation_rules.md`.
 
 ## Code
 
-- Code, UI strings, logs, tests, simulator output, tools and new `CHANGELOG.md` entries are in English. `docs/`
-  and older changelog entries are in Spanish.
+- Code, UI strings, logs, tests, simulator output, tools, `docs/` and new `CHANGELOG.md` entries are in English. Older
+  changelog entries are in Spanish and stay as they are.
 - No comments in C# or TypeScript. Use clear names and small focused classes (SOLID), and remove the comments
   in code you refactor.
 - `BuildingCollections/Core/` has no game dependencies and is covered by `BuildingCollections.Tests`.
