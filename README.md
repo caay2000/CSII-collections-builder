@@ -8,7 +8,13 @@ Mod for Cities: Skylines II (`BuildingCollections`):
   density, preview a random combination and build it. Corner lots get corner buildings when the collection has
   them. Growables placed this way are protected from being condemned.
 
-Find It is optional (only used for "Add all" and tags, via reflection). No other mod is required.
+Requires Plop the Growables and Anarchy. Find It is optional (only used for "Add all" and tags, via reflection).
+
+[Paradox Mods](https://mods.paradoxplaza.com/mods/166507/Windows) ·
+[Forum thread](https://forum.paradoxplaza.com/forum/threads/mod-collections-builder.1949529/) ·
+[Reddit post](https://www.reddit.com/r/CitiesSkylinesModding/comments/1yrhaqj/collections_builder_i_wanted_a_simple_collections/)
+
+Issues, bug reports and code improvements are welcome.
 
 ## Layout
 
