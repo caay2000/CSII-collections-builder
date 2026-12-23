@@ -24,7 +24,7 @@ Issues, bug reports and code improvements are welcome.
 | `BuildingCollections/UI/` | Panel in React/TypeScript (webpack). `harness/` runs it in a browser with a simulated backend. |
 | `BuildingCollections.Tests/` | xUnit tests for `Core/`. |
 | `BuildingCollections.Simulator/` | Runs the placement over synthetic and real game blocks (`Blocks/`) and writes an HTML report. |
-| `docs/` | Feature spec, implementation rules and investigation notes (Spanish). |
+| `docs/` | Feature spec, implementation rules and investigation notes. |
 | `tools/` | Helper scripts (startup log report). |
 
 ## Build and develop
