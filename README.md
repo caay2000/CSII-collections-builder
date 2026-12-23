@@ -6,7 +6,7 @@ Mod for Cities: Skylines II (`BuildingCollections`):
   with Shift+click on a building in Find It or the game's asset menu. Every collection is also a Find It tag.
 - **Block builder**: click a city block surrounded by roads, choose a collection, width/depth/level filters and
   density, preview a random combination and build it. Corner lots get corner buildings when the collection has
-  them. Growables placed this way are protected from being condemned.
+  them. Growables placed this way are protected from being condemned by Plop the Growables.
 
 Requires Plop the Growables and Anarchy. Find It is optional (only used for "Add all" and tags, via reflection).
 
@@ -63,8 +63,8 @@ Fewer game restarts:
 
 - Webpack/module setup follows the pattern of [Network Tools](https://github.com/lucarager/CS2-NetworkTools)
   by lucarager (MIT).
-- The protection against `Condemned` follows the approach of
-  [Plop the Growables](https://github.com/algernon-A/PlopTheGrowables) by algernon (Apache-2.0); no code copied.
+- Placed buildings are kept from being condemned by [Plop the Growables](https://github.com/algernon-A/PlopTheGrowables)
+  by algernon, a required mod.
 - Find It by T.D.W. is used through reflection only.
 
 MIT License.
