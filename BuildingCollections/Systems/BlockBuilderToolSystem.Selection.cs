@@ -268,9 +268,11 @@ namespace BuildingCollections.Systems
             }
         }
 
+        int curbRebuildLogs;
+
         void RebuildCurbs(float2 center)
         {
-            curbs = new List<List<Pt>>();
+            var pieces = new List<List<Pt>>();
             curbCenter = center;
             curbAge = 0;
             using (var entities = roadQuery.ToEntityArray(Allocator.Temp))
@@ -303,10 +305,52 @@ namespace BuildingCollections.Systems
                     {
                         var pts = Sample(left ? g.m_Start.m_Left : g.m_Start.m_Right);
                         pts.AddRange(Sample(left ? g.m_End.m_Left : g.m_End.m_Right).Skip(1));
-                        curbs.Add(pts);
+                        pieces.Add(pts);
+                    }
+
+                    if (EntityManager.HasComponent<StartNodeGeometry>(e))
+                    {
+                        AddNodeCurbs(EntityManager.GetComponentData<StartNodeGeometry>(e).m_Geometry, pieces);
+                    }
+
+                    if (EntityManager.HasComponent<EndNodeGeometry>(e))
+                    {
+                        AddNodeCurbs(EntityManager.GetComponentData<EndNodeGeometry>(e).m_Geometry, pieces);
                     }
                 }
             }
+
+            curbs = CurbChains.Join(pieces);
+            if (curbRebuildLogs++ < 20)
+            {
+                Mod.Log.Info($"[curbs] {pieces.Count} curb pieces joined into {curbs.Count} chains around ({center.x:F0}, {center.y:F0}).");
+            }
+        }
+
+        static void AddNodeCurbs(EdgeNodeGeometry node, List<List<Pt>> into)
+        {
+            AddNodeCurb(node.m_Left.m_Left, into);
+            AddNodeCurb(node.m_Right.m_Right, into);
+            if (node.m_MiddleRadius > 0f)
+            {
+                AddNodeCurb(node.m_Left.m_Right, into);
+                AddNodeCurb(node.m_Right.m_Left, into);
+            }
+        }
+
+        static void AddNodeCurb(Bezier4x3 curve, List<List<Pt>> into)
+        {
+            if (!math.all(math.isfinite(curve.a)) || !math.all(math.isfinite(curve.b)) || !math.all(math.isfinite(curve.c)) || !math.all(math.isfinite(curve.d)))
+            {
+                return;
+            }
+
+            if (MathUtils.Length(curve.xz) < 0.1f)
+            {
+                return;
+            }
+
+            into.Add(Sample(curve));
         }
 
         List<float3> PolygonSegment(float3 a, int curbA, double arcA, float3 b, int curbB, double arcB)

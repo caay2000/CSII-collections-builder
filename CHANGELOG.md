@@ -4,6 +4,11 @@ Versionado semántico (`MAJOR.MINOR.PATCH`). Mientras esté en `0.x`, todo cambi
 La versión se define en `<Version>` de `BuildingCollections/BuildingCollections.csproj` y debe coincidir con `ModVersion`
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
+## 0.4.6
+- Polygon: street curbs are joined across junctions (the node geometry curves are added and touching pieces are chained),
+  so a polygon side between two points on the street follows the curb around corners instead of cutting straight across.
+  The log writes a `[curbs]` line with the number of pieces and chains when the curbs are rebuilt (first 20 times).
+
 ## 0.4.5
 - El desplegable de colecciones de la pestaña Builder vuelve a tener scroll: desde 0.4.4 la rueda la capturaba el scroll
   del panel y solo se podían elegir las primeras seis colecciones. Ahora la lista tiene su propio scroll.
