@@ -83,12 +83,35 @@ namespace BuildingCollections.Tests
         }
 
         [Fact]
-        public void Without_joining_the_same_two_points_are_on_different_curbs()
+        public void Degenerate_pieces_are_ignored_and_do_not_win_a_fork()
         {
-            var curbs = new List<List<Pt>> { Line(0, 0, 100, 0), Line(110, 10, 110, 100) };
-            CurbSnap.TrySnap(curbs, new Pt(60, 1), 6, out var a);
-            CurbSnap.TrySnap(curbs, new Pt(111, 70), 6, out var b);
-            Assert.NotEqual(a.Curb, b.Curb);
+            var chains = CurbChains.Join(new[] { Line(0, 0, 10, 0), Line(10, 0, 10, 0, 10, 0), Line(10, 0, 20, 0), Line(5, 5) });
+            Assert.Equal(1, chains.Count(c => c.Count > 2));
+            Assert.Equal(20, chains.First(c => c.Count > 2).Max(p => p.X));
+        }
+
+        [Fact]
+        public void Thousands_of_pieces_join_quickly()
+        {
+            var pieces = new List<List<Pt>>();
+            for (int i = 0; i < 6000; i++)
+            {
+                pieces.Add(Line(i * 5.0, 0, (i + 1) * 5.0, 0));
+            }
+
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            var chains = CurbChains.Join(pieces);
+            watch.Stop();
+            Assert.Single(chains);
+            Assert.Equal(6001, chains[0].Count);
+            Assert.True(watch.ElapsedMilliseconds < 1000);
+        }
+
+        [Fact]
+        public void Pieces_a_tolerance_apart_across_a_cell_border_still_join()
+        {
+            var chains = CurbChains.Join(new[] { Line(0, 0, 9.9, 0), Line(10.1, 0, 20, 0) }, 0.3);
+            Assert.Single(chains);
         }
     }
 }

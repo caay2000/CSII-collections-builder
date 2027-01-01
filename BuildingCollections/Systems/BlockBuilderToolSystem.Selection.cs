@@ -268,6 +268,8 @@ namespace BuildingCollections.Systems
             }
         }
 
+        int curbRebuildLogs;
+
         void RebuildCurbs(float2 center)
         {
             var pieces = new List<List<Pt>>();
@@ -319,7 +321,10 @@ namespace BuildingCollections.Systems
             }
 
             curbs = CurbChains.Join(pieces);
-            Mod.Log.Info($"[curbs] {pieces.Count} curb pieces joined into {curbs.Count} chains around ({center.x:F0}, {center.y:F0}).");
+            if (curbRebuildLogs++ < 20)
+            {
+                Mod.Log.Info($"[curbs] {pieces.Count} curb pieces joined into {curbs.Count} chains around ({center.x:F0}, {center.y:F0}).");
+            }
         }
 
         static void AddNodeCurbs(EdgeNodeGeometry node, List<List<Pt>> into)
@@ -335,16 +340,17 @@ namespace BuildingCollections.Systems
 
         static void AddNodeCurb(Bezier4x3 curve, List<List<Pt>> into)
         {
-            if (!math.all(math.isfinite(curve.a)) || !math.all(math.isfinite(curve.d)) || math.distancesq(curve.a.xz, curve.d.xz) < 0.01f)
+            if (!math.all(math.isfinite(curve.a)) || !math.all(math.isfinite(curve.b)) || !math.all(math.isfinite(curve.c)) || !math.all(math.isfinite(curve.d)))
             {
                 return;
             }
 
-            var pts = Sample(curve);
-            if (pts.Count >= 2)
+            if (MathUtils.Length(curve.xz) < 0.1f)
             {
-                into.Add(pts);
+                return;
             }
+
+            into.Add(Sample(curve));
         }
 
         List<float3> PolygonSegment(float3 a, int curbA, double arcA, float3 b, int curbB, double arcB)

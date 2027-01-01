@@ -5,9 +5,9 @@ La versión se define en `<Version>` de `BuildingCollections/BuildingCollections
 en `BuildingCollections/Properties/PublishConfiguration.xml`.
 
 ## 0.4.6
-- Polygon: los bordillos de las calles se unen a través de los cruces (se añade la geometría de los nodos y se enlazan las
-  piezas que se tocan), así que un lado del polígono entre dos puntos de la calle sigue el bordillo por las esquinas en vez
-  de cortar en recta. El log escribe `[curbs]` con el número de piezas y cadenas cada vez que se reconstruyen.
+- Polygon: street curbs are joined across junctions (the node geometry curves are added and touching pieces are chained),
+  so a polygon side between two points on the street follows the curb around corners instead of cutting straight across.
+  The log writes a `[curbs]` line with the number of pieces and chains when the curbs are rebuilt (first 20 times).
 
 ## 0.4.5
 - El desplegable de colecciones de la pestaña Builder vuelve a tener scroll: desde 0.4.4 la rueda la capturaba el scroll

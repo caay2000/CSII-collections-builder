@@ -9,20 +9,32 @@ namespace BuildingCollections.Core
 
         public static List<List<Pt>> Join(IReadOnlyList<List<Pt>> pieces, double tolerance = DefaultTolerance)
         {
+            var ends = new Dictionary<(long, long), List<(int piece, bool fromStart)>>();
+            for (int k = 0; k < pieces.Count; k++)
+            {
+                if (!Usable(pieces[k]))
+                {
+                    continue;
+                }
+
+                AddEnd(ends, pieces[k][0], k, true, tolerance);
+                AddEnd(ends, pieces[k][pieces[k].Count - 1], k, false, tolerance);
+            }
+
             var chains = new List<List<Pt>>();
             var used = new bool[pieces.Count];
             for (int i = 0; i < pieces.Count; i++)
             {
-                if (used[i] || pieces[i].Count < 2)
+                if (used[i] || !Usable(pieces[i]))
                 {
                     continue;
                 }
 
                 used[i] = true;
                 var chain = new List<Pt>(pieces[i]);
-                Extend(chain, pieces, used, tolerance);
+                Extend(chain, pieces, ends, used, tolerance);
                 chain.Reverse();
-                Extend(chain, pieces, used, tolerance);
+                Extend(chain, pieces, ends, used, tolerance);
                 chain.Reverse();
                 chains.Add(chain);
             }
@@ -30,38 +42,78 @@ namespace BuildingCollections.Core
             return chains;
         }
 
-        static void Extend(List<Pt> chain, IReadOnlyList<List<Pt>> pieces, bool[] used, double tolerance)
+        static bool Usable(List<Pt> piece) => piece.Count >= 2 && FirstDistinct(piece, true) >= 0 && FirstDistinct(piece, false) >= 0;
+
+        static int FirstDistinct(List<Pt> piece, bool fromStart)
+        {
+            var end = fromStart ? piece[0] : piece[piece.Count - 1];
+            for (int n = 1; n < piece.Count; n++)
+            {
+                int i = fromStart ? n : piece.Count - 1 - n;
+                var d = piece[i] - end;
+                if (Pt.Dot(d, d) > 1e-9)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        static (long, long) Cell(Pt p, double tolerance) => ((long)Math.Floor(p.X / tolerance), (long)Math.Floor(p.Y / tolerance));
+
+        static void AddEnd(Dictionary<(long, long), List<(int piece, bool fromStart)>> ends, Pt p, int piece, bool fromStart, double tolerance)
+        {
+            var key = Cell(p, tolerance);
+            if (!ends.TryGetValue(key, out var list))
+            {
+                ends[key] = list = new List<(int, bool)>();
+            }
+
+            list.Add((piece, fromStart));
+        }
+
+        static void Extend(List<Pt> chain, IReadOnlyList<List<Pt>> pieces, Dictionary<(long, long), List<(int piece, bool fromStart)>> ends, bool[] used, double tolerance)
         {
             while (true)
             {
                 var tail = chain[chain.Count - 1];
                 var heading = Heading(chain);
+                var (cx, cy) = Cell(tail, tolerance);
                 int best = -1;
                 bool bestFromStart = false;
                 double bestTurn = double.MaxValue;
-                for (int k = 0; k < pieces.Count; k++)
+                for (long dx = -1; dx <= 1; dx++)
                 {
-                    var piece = pieces[k];
-                    if (used[k] || piece.Count < 2)
+                    for (long dy = -1; dy <= 1; dy++)
                     {
-                        continue;
-                    }
-
-                    foreach (bool fromStart in new[] { true, false })
-                    {
-                        var end = fromStart ? piece[0] : piece[piece.Count - 1];
-                        if (Distance(end, tail) > tolerance)
+                        if (!ends.TryGetValue((cx + dx, cy + dy), out var list))
                         {
                             continue;
                         }
 
-                        var next = fromStart ? piece[1] : piece[piece.Count - 2];
-                        double turn = Turn(heading, next - end);
-                        if (turn < bestTurn)
+                        foreach (var (k, fromStart) in list)
                         {
-                            bestTurn = turn;
-                            best = k;
-                            bestFromStart = fromStart;
+                            var piece = pieces[k];
+                            if (used[k])
+                            {
+                                continue;
+                            }
+
+                            var end = fromStart ? piece[0] : piece[piece.Count - 1];
+                            if (Distance(end, tail) > tolerance)
+                            {
+                                continue;
+                            }
+
+                            var next = piece[FirstDistinct(piece, fromStart)];
+                            double turn = Turn(heading, next - end);
+                            if (turn < bestTurn)
+                            {
+                                bestTurn = turn;
+                                best = k;
+                                bestFromStart = fromStart;
+                            }
                         }
                     }
                 }
